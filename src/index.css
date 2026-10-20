@@ -608,6 +608,65 @@ table.tabla {
   margin-bottom: 0.5rem;
 }
 
+/* ── Enlace de referido (Balanz) ─────────────────────────────── */
+
+/* Se distingue de las tarjetas de datos a propósito: borde punteado y fondo
+   plano, para que no parezca un resultado de la comparación. */
+.referido {
+  margin-top: 2rem;
+  padding: 1rem 1.1rem 1.1rem;
+  background: var(--bg-elev);
+  border: 1px dashed var(--borde);
+  border-radius: var(--r-lg);
+  max-width: 46rem;
+}
+.referido-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.referido h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.referido p {
+  font-size: 0.88rem;
+  color: var(--txt-medio);
+  line-height: 1.6;
+}
+.referido-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin: 0.8rem 0 0.9rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--r);
+  background: var(--acento-fuerte);
+  color: #04121f;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.referido-cta:hover {
+  background: var(--acento);
+  text-decoration: none;
+}
+/* El aviso de la comisión no se achica ni se atenúa: tiene que leerse. */
+.referido p.referido-aviso {
+  font-size: 0.82rem;
+  color: var(--txt-medio);
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--borde-suave);
+}
+.referido-aviso strong {
+  color: var(--txt);
+}
+
 /* ── Pie ─────────────────────────────────────────────────────── */
 
 .pie {

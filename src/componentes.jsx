@@ -199,6 +199,57 @@ export function AvisoFuentesCaidas({ fuentes }) {
 // UTILIDADES DE PRESENTACIÓN
 // ─────────────────────────────────────────────
 
+// ─────────────────────────────────────────────
+// ENLACE DE REFERIDO (Balanz)
+//
+// Para quitarlo alcanza con borrar <AperturaBalanz /> de App.jsx.
+//
+// Es un bloque aparte, fuera de las tablas y de los rankings, a propósito:
+// el comparador ordena por rendimiento real y este enlace tiene una comisión
+// de por medio, así que no puede confundirse con un resultado de la
+// comparación ni parecer una recomendación. Balanz no figura en los datos y
+// el texto lo dice. El aviso de la comisión va a la vista, en tamaño normal.
+// ─────────────────────────────────────────────
+
+const BALANZ_APERTURA_URL =
+  "https://www.balanz.com/abrir-cuenta-2.aspx?reference=st10746@balanz.work";
+
+export function AperturaBalanz() {
+  return (
+    <aside className="referido" aria-labelledby="referido-titulo">
+      <div className="referido-cabecera">
+        <h2 id="referido-titulo">Abrí tu cuenta en Balanz</h2>
+        <Badge tipo="neutral" title="Este enlace genera una comisión para quien administra el sitio">
+          Enlace de referido
+        </Badge>
+      </div>
+
+      <p>
+        Si querés operar en el mercado de capitales, podés iniciar la apertura de tu cuenta
+        comitente en Balanz desde este enlace. Balanz te atiende directamente y responde tus
+        consultas sobre productos y condiciones.
+      </p>
+
+      <a
+        className="referido-cta"
+        href={BALANZ_APERTURA_URL}
+        target="_blank"
+        rel="sponsored noopener noreferrer"
+      >
+        Iniciar apertura en Balanz <span aria-hidden="true">→</span>
+        <span className="sr-only"> (se abre en otra pestaña)</span>
+      </a>
+
+      <p className="referido-aviso">
+        <strong>Quien administra este sitio recibe una comisión de Balanz</strong> si abrís tu
+        cuenta desde este enlace; a vos no te cuesta nada. Comparador AR es informativo: no
+        asesora ni recomienda qué comprar. Balanz no aparece en las comparaciones de esta página
+        ni influye en su orden.
+      </p>
+    </aside>
+  );
+}
+
 export function haceCuanto(ts) {
   if (!ts) return "—";
   const min = Math.floor((Date.now() - ts) / 60000);

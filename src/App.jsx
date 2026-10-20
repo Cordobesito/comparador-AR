@@ -12,7 +12,7 @@ import { Component, useCallback, useEffect, useState } from "react";
 import { getAllData, invalidarCache } from "./api-argentina.js";
 import ComparadorInversiones from "./ComparadorInversiones.jsx";
 import ComparadorBilleterasBancos from "./ComparadorBilleterasBancos.jsx";
-import { PanelError, SkeletonPanorama, haceCuanto } from "./componentes.jsx";
+import { AperturaBalanz, PanelError, SkeletonPanorama, haceCuanto } from "./componentes.jsx";
 
 const REFRESCO_MS = 15 * 60 * 1000;
 
@@ -193,6 +193,8 @@ function Contenido() {
             )}
           </div>
         )}
+
+        {datos && <AperturaBalanz />}
 
         <Pie />
       </main>

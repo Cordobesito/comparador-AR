@@ -326,7 +326,11 @@ function construirInstrumentos(datos, capital, horizonte, inflReferencia) {
         grupo: esPesos ? "pesos" : "crypto",
         nombre: `${e.entidad} · ${e.moneda}`,
         sub: [
-          "Exchange · rendimiento diario",
+          // Los APY en USDT/USDC rinden dólares: no se simulan contra pesos.
+          // Sin decirlo, el guion en "Resultado" parece un error de la página.
+          esPesos
+            ? "Exchange · rendimiento diario"
+            : "Exchange · rinde en dólares: no se simula en pesos",
           e.bonus && e.bonusHasta ? `hasta ${e.bonus}% con saldo ≤ ${formatARS(e.bonusHasta)}` : null,
         ]
           .filter(Boolean)
