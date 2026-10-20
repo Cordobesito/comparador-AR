@@ -9,6 +9,11 @@
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
+  /* Le avisa al navegador que la página es oscura: así las barras de
+     desplazamiento, el menú del plazo y los campos numéricos salen oscuros
+     también, en vez de con el estilo claro por defecto. */
+  color-scheme: dark;
+
   --bg: #0b1120;
   --bg-elev: #111c30;
   --bg-elev-2: #16233c;
@@ -543,6 +548,11 @@ table.tabla {
   font-weight: 600;
 }
 
+/* "Ir →" no se parte en dos líneas cuando la columna se angosta (tablets). */
+.tabla td a {
+  white-space: nowrap;
+}
+
 /* ── Avisos, vacíos y errores ────────────────────────────────── */
 
 .aviso {
@@ -610,44 +620,81 @@ table.tabla {
 
 /* ── Enlace de referido (Balanz) ─────────────────────────────── */
 
-/* Se distingue de las tarjetas de datos a propósito: borde punteado y fondo
-   plano, para que no parezca un resultado de la comparación. */
+/* Ocupa el mismo ancho que tarjetas y tablas para quedar alineado con ellas.
+   Es una tarjeta oscura como las demás; solo la franja de color y el botón
+   lo distinguen de un dato. La etiqueta "Enlace con comisión" y el aviso
+   siguen a la vista. */
 .referido {
-  margin-top: 2rem;
-  padding: 1rem 1.1rem 1.1rem;
-  background: var(--bg-elev);
-  border: 1px dashed var(--borde);
+  margin-bottom: 1.25rem;
+  padding: 1.05rem 1.2rem 1rem;
+  border: 1px solid var(--borde);
+  border-left: 3px solid var(--acento-fuerte);
   border-radius: var(--r-lg);
-  max-width: 46rem;
+  background: var(--bg-elev);
+}
+.referido-principal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.5rem;
+}
+.referido-texto {
+  flex: 1 1 24rem;
+  min-width: 0;
 }
 .referido-cabecera {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
   flex-wrap: wrap;
-  margin-bottom: 0.5rem;
+  gap: 0.35rem 0.6rem;
+  margin-bottom: 0.3rem;
 }
 .referido h2 {
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 .referido p {
   font-size: 0.88rem;
+  line-height: 1.55;
   color: var(--txt-medio);
-  line-height: 1.6;
+}
+.referido-instrumentos {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.65rem;
+  margin-top: 0.75rem;
+}
+/* Mismo estilo de rótulo que las tarjetas de datos. */
+.referido-rotulo {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--txt-tenue);
+}
+.referido-instrumentos ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .referido-cta {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  min-height: 44px;
-  margin: 0.8rem 0 0.9rem;
-  padding: 0.55rem 1.15rem;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 46px;
+  padding: 0.6rem 1.35rem;
   border-radius: var(--r);
   background: var(--acento-fuerte);
   color: #04121f;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
   text-decoration: none;
   transition: background 0.15s;
@@ -656,15 +703,24 @@ table.tabla {
   background: var(--acento);
   text-decoration: none;
 }
-/* El aviso de la comisión no se achica ni se atenúa: tiene que leerse. */
-.referido p.referido-aviso {
-  font-size: 0.82rem;
-  color: var(--txt-medio);
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--borde-suave);
-}
-.referido-aviso strong {
-  color: var(--txt);
+@media (max-width: 720px) {
+  .referido {
+    padding: 0.95rem 0.95rem 0.9rem;
+  }
+  /* En celular el botón ocupa todo el ancho: es el gesto principal. */
+  .referido-cta {
+    width: 100%;
+  }
+  /* Más compacto para no comerse media pantalla: el título entra en la misma
+     línea que la etiqueta y el texto baja un punto. El aviso de la comisión
+     sigue en 12,5 px, que se lee bien. */
+  .referido h2 {
+    font-size: 1.02rem;
+  }
+  .referido p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
 }
 
 /* ── Pie ─────────────────────────────────────────────────────── */
@@ -683,6 +739,19 @@ table.tabla {
 
 /* Sello de versión: tiene que poder consultarse, no leerse. Va en
    monoespaciada porque es un identificador, no prosa. */
+/* Aviso de la comisión: va al final, pero no se atenúa como el resto del pie. */
+.pie p.pie-comision {
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--borde-suave);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--txt-medio);
+}
+.pie-comision strong {
+  color: var(--txt);
+}
+
 .pie-version {
   margin-top: 0.9rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

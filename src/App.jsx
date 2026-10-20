@@ -12,7 +12,13 @@ import { Component, useCallback, useEffect, useState } from "react";
 import { getAllData, invalidarCache } from "./api-argentina.js";
 import ComparadorInversiones from "./ComparadorInversiones.jsx";
 import ComparadorBilleterasBancos from "./ComparadorBilleterasBancos.jsx";
-import { AperturaBalanz, PanelError, SkeletonPanorama, haceCuanto } from "./componentes.jsx";
+import {
+  AperturaBalanz,
+  AvisoComisionBalanz,
+  PanelError,
+  SkeletonPanorama,
+  haceCuanto,
+} from "./componentes.jsx";
 
 const REFRESCO_MS = 15 * 60 * 1000;
 
@@ -176,6 +182,10 @@ function Contenido() {
       </header>
 
       <main className="contenedor" id="contenido" tabIndex={-1}>
+        {/* Siempre presente, también mientras carga o si hay un error: si apareciera
+            recién con los datos, empujaría toda la página hacia abajo. */}
+        <AperturaBalanz />
+
         {error && !datos ? (
           <PanelError mensaje={error} onReintentar={refrescar} />
         ) : !datos ? (
@@ -193,8 +203,6 @@ function Contenido() {
             )}
           </div>
         )}
-
-        {datos && <AperturaBalanz />}
 
         <Pie />
       </main>
@@ -226,6 +234,7 @@ function Pie() {
         <strong>no es asesoramiento financiero</strong>: verificá siempre en la entidad antes de
         invertir.
       </p>
+      <AvisoComisionBalanz />
       {/*
         Sello de versión: permite saber qué build está publicado sin tener que
         descargar los archivos y compararlos contra el build local.

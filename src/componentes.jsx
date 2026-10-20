@@ -204,49 +204,89 @@ export function AvisoFuentesCaidas({ fuentes }) {
 //
 // Para quitarlo alcanza con borrar <AperturaBalanz /> de App.jsx.
 //
-// Es un bloque aparte, fuera de las tablas y de los rankings, a propósito:
+// Va arriba de todo, a todo el ancho del contenido. Es un bloque aparte, fuera
+// de las tablas y de los rankings, a propósito:
 // el comparador ordena por rendimiento real y este enlace tiene una comisión
 // de por medio, así que no puede confundirse con un resultado de la
 // comparación ni parecer una recomendación. Balanz no figura en los datos y
-// el texto lo dice. El aviso de la comisión va a la vista, en tamaño normal.
+// el pie lo dice. La etiqueta "Enlace con comisión" va junto al título del
+// bloque y el aviso completo está al final de la página (AvisoComisionBalanz,
+// que se muestra en el pie). Si se quita este bloque, hay que quitar también
+// ese aviso.
 // ─────────────────────────────────────────────
 
 const BALANZ_APERTURA_URL =
   "https://www.balanz.com/abrir-cuenta-2.aspx?reference=st10746@balanz.work";
 
+// Instrumentos que el formulario público de apertura de Balanz deja elegir
+// (balanz.com/abrir-cuenta-2.aspx). Se listan sin cifras a propósito: precios,
+// tasas y costos cambian todos los días y los informa Balanz, no esta página.
+const BALANZ_INSTRUMENTOS = [
+  "Dólares",
+  "Acciones",
+  "Fondos",
+  "Títulos públicos",
+  "Fideicomisos",
+  "Opciones",
+  "Futuros",
+];
+
 export function AperturaBalanz() {
   return (
     <aside className="referido" aria-labelledby="referido-titulo">
-      <div className="referido-cabecera">
-        <h2 id="referido-titulo">Abrí tu cuenta en Balanz</h2>
-        <Badge tipo="neutral" title="Este enlace genera una comisión para quien administra el sitio">
-          Enlace de referido
-        </Badge>
+      <div className="referido-principal">
+        <div className="referido-texto">
+          <div className="referido-cabecera">
+            <h2 id="referido-titulo">Abrí tu cuenta en Balanz</h2>
+            <Badge tipo="neutral" title="Si abrís tu cuenta desde este enlace, este sitio recibe una comisión">
+              Enlace con comisión
+            </Badge>
+          </div>
+          <p>
+            Es online: con tu DNI y una selfie desde la app de Balanz, o en sus oficinas. Te lleva
+            al sitio de Balanz: ahí ves precios, tasas y costos, y te atienden y responden tus
+            consultas.
+          </p>
+
+          <div className="referido-instrumentos">
+            <span className="referido-rotulo" id="referido-opera">
+              Podés operar
+            </span>
+            <ul aria-labelledby="referido-opera">
+              {BALANZ_INSTRUMENTOS.map((nombre) => (
+                <li key={nombre}>
+                  <Badge tipo="neutral">{nombre}</Badge>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <a
+          className="referido-cta"
+          href={BALANZ_APERTURA_URL}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+        >
+          Abrir cuenta en Balanz <span aria-hidden="true">→</span>
+          <span className="sr-only"> (se abre en otra pestaña)</span>
+        </a>
       </div>
-
-      <p>
-        Si querés operar en el mercado de capitales, podés iniciar la apertura de tu cuenta
-        comitente en Balanz desde este enlace. Balanz te atiende directamente y responde tus
-        consultas sobre productos y condiciones.
-      </p>
-
-      <a
-        className="referido-cta"
-        href={BALANZ_APERTURA_URL}
-        target="_blank"
-        rel="sponsored noopener noreferrer"
-      >
-        Iniciar apertura en Balanz <span aria-hidden="true">→</span>
-        <span className="sr-only"> (se abre en otra pestaña)</span>
-      </a>
-
-      <p className="referido-aviso">
-        <strong>Quien administra este sitio recibe una comisión de Balanz</strong> si abrís tu
-        cuenta desde este enlace; a vos no te cuesta nada. Comparador AR es informativo: no
-        asesora ni recomienda qué comprar. Balanz no aparece en las comparaciones de esta página
-        ni influye en su orden.
-      </p>
     </aside>
+  );
+}
+
+/** Aviso completo de la comisión. Va al final de la página, en el pie. */
+export function AvisoComisionBalanz() {
+  return (
+    <p className="pie-comision" id="aviso-comision">
+      <strong>
+        Si abrís tu cuenta desde el enlace de Balanz de arriba, este sitio recibe una comisión de
+        Balanz.
+      </strong>{" "}
+      A vos no te cuesta nada. Esta página es informativa: no te asesora ni te dice qué comprar, y
+      Balanz no está en las comparaciones ni cambia su orden. Toda inversión tiene riesgos.
+    </p>
   );
 }
 
