@@ -45,7 +45,13 @@ const esperado = {
   inflacion: (d) => typeof d.interanual === "number" && typeof d.mensual === "number",
   riesgoPais: (d) => d.valor > 0,
   crypto: (d) => d.length === 4 && d.every((x) => x.precioUSD > 0),
-  exchanges: (d) => d.length >= 3 && d.every((x) => x.apy > 0),
+  // Un exchange puede publicar 0% de APY (pasó con Vesseo/USDC) y eso es un
+  // dato válido, no un cambio de formato: se pide número >= 0 en todos y que
+  // al menos la mayoría rinda algo. La página muestra solo los 6 mejores.
+  exchanges: (d) =>
+    d.length >= 3 &&
+    d.every((x) => typeof x.apy === "number" && x.apy >= 0) &&
+    d.filter((x) => x.apy > 0).length >= 3,
 };
 
 let fallas = 0;
